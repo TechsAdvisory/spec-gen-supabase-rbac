@@ -1,0 +1,39 @@
+{
+  "id": "data-permission-matrix",
+  "version": 1,
+  "roles": [
+    "actor-platform-operator",
+    "actor-dispatcher",
+    "actor-customer-service",
+    "actor-driver"
+  ],
+  "scopes": {
+    "all":    "*",
+    "tenant": { "column": "tenant_id", "user": "tenant", "type": "uuid" },
+    "owner":  { "column": "owner_id",  "user": "id",     "type": "uuid", "within": ["tenant"] }
+  },
+  "entries": [
+    {
+      "data": "Shipment",
+      "entity_id": "ent-shipment",
+      "table": "public.shipments",
+      "access": {
+        "actor-platform-operator": { "read": "all" },
+        "actor-dispatcher":        { "read": "tenant", "edit": "tenant" },
+        "actor-customer-service":  { "read": "tenant" },
+        "actor-driver":            { "read": "owner" }
+      }
+    },
+    {
+      "data": "Proof of delivery",
+      "entity_id": "ent-proof-of-delivery",
+      "table": "public.proofs_of_delivery",
+      "access": {
+        "actor-platform-operator": { "read": "all" },
+        "actor-dispatcher":        { "read": "tenant" },
+        "actor-customer-service":  { "read": "tenant" },
+        "actor-driver":            { "read": "owner", "edit": "owner" }
+      }
+    }
+  ]
+}

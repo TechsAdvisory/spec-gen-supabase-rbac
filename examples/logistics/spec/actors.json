@@ -1,0 +1,30 @@
+[
+  {
+    "id": "actor-platform-operator",
+    "version": 1,
+    "name": "Platform operator",
+    "description": "Runs the platform for every tenant and handles escalations.",
+    "identity": { "source": "table", "value": "platform-operator" }
+  },
+  {
+    "id": "actor-dispatcher",
+    "version": 1,
+    "name": "Dispatcher",
+    "description": "Plans the tenant's shipments and assigns them to drivers.",
+    "identity": { "source": "table", "value": "dispatcher" }
+  },
+  {
+    "id": "actor-customer-service",
+    "version": 1,
+    "name": "Customer service",
+    "description": "Answers the tenant's customers about where their shipments are.",
+    "identity": { "source": "table", "value": "customer-service" }
+  },
+  {
+    "id": "actor-driver",
+    "version": 1,
+    "name": "Driver",
+    "description": "Delivers the shipments assigned to them and records proof of delivery.",
+    "identity": { "source": "table", "value": "driver" }
+  }
+]

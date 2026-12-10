@@ -1,0 +1,11 @@
+{
+  "name": "spec-gen-supabase-rbac",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=23.6" },
+  "scripts": {
+    "example": "node src/generate.ts examples/logistics/spec examples/logistics/generated"
+  }
+}
